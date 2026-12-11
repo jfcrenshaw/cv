@@ -48,6 +48,8 @@ sections:
       Includes papers on which my authorship reflects smaller contributions,
       data collection or calibration, or my Rubin and DESC Builder status,
       as well as white papers.
+    overrides:
+      - 10.1117/12.3101055 # SPIE AI paper
 
 # DOIs hidden from the list (their citations still count toward the totals)
 hide:

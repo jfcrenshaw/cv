@@ -251,6 +251,7 @@ class CVPubBuilder:
                         "volume",
                         "doi",
                         "bibcode",
+                        "bibstem",
                         "citation_count",
                         "pubdate",
                     ],
@@ -390,6 +391,9 @@ class CVPubBuilder:
             # Conference proceedings
             "proceedings of the spie": "SPIE",
             "bulletin of the american astronomical society": "BAAS",
+            # ADS normalizes "Rubin 2036 Workshop" (held in 2026) to "Rubin 2026 Workshop"
+            "rubin 2026 workshop": "Rubin 2036 Workshop",
+            "rubin 2036 workshop": "Rubin 2036 Workshop",
             # International journals
             "astronomy reports": "ARep",
             "astronomical and astrophysical transactions": "A&AT",
@@ -448,7 +452,11 @@ class CVPubBuilder:
         info += authors + f" ({paper.year})"
 
         # Now handle logic for journals
-        pub = None if paper.pub is None else self.get_journal_abbrev(paper.pub)
+        # ADS names SPIE proceedings by their volume title, so match them by bibstem
+        if "SPIE" in (paper.bibstem or []):
+            pub = "SPIE"
+        else:
+            pub = None if paper.pub is None else self.get_journal_abbrev(paper.pub)
         if pub is not None:
             info += " \n"
             if pub == "arXiv":
